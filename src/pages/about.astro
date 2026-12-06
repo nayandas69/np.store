@@ -3,8 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 ---
 
-<Layout title="About the makers">
-  <section class="page-heading">
+<Layout
+  title="About the makers"
+  description="Meet the people behind NP Store and the small, careful tools they build for your editor, browser, and terminal."
+>
+  <section class="page-heading" data-reveal>
     <span class="eyebrow">HELLO, WE'RE GLAD YOU'RE HERE</span>
     <h1>
       Good ideas deserve
@@ -17,8 +20,19 @@ import Icon from '../components/Icon.astro';
   </section>
   <div class="two-column">
     {['kirasync2748', 'nayandas69'].map((name, i) => (
-      <section class="glass-panel maker-card">
-        <div class:list={['maker-orb', i === 1 && 'alternate']}>{name.charAt(0).toUpperCase()}</div>
+      <section class="glass-panel maker-card" data-reveal>
+        <div class:list={['maker-orb', i === 1 && 'alternate']}>
+          {name.charAt(0).toUpperCase()}
+          <img
+            src={`https://github.com/${name}.png?size=160`}
+            alt=""
+            width="72"
+            height="72"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+        </div>
         <h2>{name}</h2>
         <p>Explore public projects, see what’s new, and get to know the work behind the tools.</p>
         <a
@@ -35,7 +49,7 @@ import Icon from '../components/Icon.astro';
       </section>
     ))}
   </div>
-  <section class="prose glass-panel">
+  <section class="prose glass-panel" data-reveal>
     <h2>A collection that keeps growing.</h2>
     <p>
       Listings come from VS Code Marketplace, Microsoft Edge Add-ons, npm, crates.io, PyPI, and

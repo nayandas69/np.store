@@ -12,25 +12,69 @@ const {
   noindex = false,
 } = Astro.props;
 const path = Astro.url.pathname;
-const canonical = import.meta.env.SITE_URL
-  ? new URL(path, import.meta.env.SITE_URL).href
-  : undefined;
+const site = import.meta.env.SITE_URL || Astro.url.origin;
+const canonical = new URL(path, site).href;
+const ogImage = new URL('/og.png', site).href;
+const social = {
+  github: 'https://github.com/nayandas69/np.store',
+  discord: 'https://discord.gg/vdrsfxbEky',
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'NP Store',
+  url: site,
+  description,
+};
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#f5f7fc" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f2f7" />
     <title>{title} · NP Store</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
-    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="author" content="nayandas69" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+    />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" type="application/xml" />
+    <meta name="application-name" content="NP Store" />
+    <meta name="apple-mobile-web-app-title" content="NP Store" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:site_name" content="NP Store" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} · NP Store`} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="icon" href="/favicon.svg" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NP Store — thoughtful tools, all in one place" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} · NP Store`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js-reveal');
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch {}
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">
@@ -45,36 +89,59 @@ const canonical = import.meta.env.SITE_URL
             np<span class="brand-muted">.store</span>
           </span>
         </a>
-        <nav aria-label="Main navigation">
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
           <a href="/" aria-current={path === '/' ? 'page' : undefined}>
-            Discover
+            <Icon name="store" size={17} /> Discover
           </a>
           <a href="/projects" aria-current={path.startsWith('/projects') ? 'page' : undefined}>
-            Catalog
+            <Icon name="box" size={17} /> Catalog
+          </a>
+          <a href="/releases" aria-current={path === '/releases' ? 'page' : undefined}>
+            <Icon name="clock" size={17} /> Releases
           </a>
           <a
             href="/repositories"
             aria-current={path.startsWith('/repositories') ? 'page' : undefined}
           >
-            Repositories
+            <Icon name="fork" size={17} /> Repositories
           </a>
           <a href="/about" aria-current={path === '/about' ? 'page' : undefined}>
-            About
+            <Icon name="info" size={17} /> About
           </a>
         </nav>
-        <a
-          class="header-action"
-          aria-label="Meet the maker on GitHub"
-          href="https://github.com/nayandas69/np.store"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Icon name="github" size={18} />
-          <span>Meet the maker</span>
-          <Icon name="arrow" size={14} />
-        </a>
+        <div class="header-tools">
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Switch to dark theme"
+            aria-pressed="false"
+            title="Switch to dark theme"
+          >
+            <span class="theme-icon theme-icon-sun">
+              <Icon name="sun" size={18} />
+            </span>
+            <span class="theme-icon theme-icon-moon">
+              <Icon name="moon" size={18} />
+            </span>
+          </button>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            aria-label="Open menu"
+          >
+            <span class="nav-toggle-open">
+              <Icon name="menu" size={19} />
+            </span>
+            <span class="nav-toggle-close">
+              <Icon name="close" size={19} />
+            </span>
+          </button>
+        </div>
       </div>
     </header>
+    <button class="nav-scrim" type="button" tabindex="-1" aria-label="Close menu"></button>
     <main id="main" class="container">
       <slot />
     </main>
@@ -87,20 +154,109 @@ const canonical = import.meta.env.SITE_URL
       </div>
       <div class="footer-links">
         <a href="/about">About</a>
+        <a href="/releases">Releases</a>
         <a href="/status">Source status</a>
         <a href="/privacy">Privacy</a>
-        <a href="https://github.com/nayandas69/np.store" target="_blank" rel="noopener noreferrer">
-          GitHub ↗
+      </div>
+      <div class="footer-social">
+        <a
+          href={social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="NP Store on GitHub"
+          title="GitHub"
+        >
+          <Icon name="github" size={17} />
+        </a>
+        <a
+          href={social.discord}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join the NP Store Discord"
+          title="Discord"
+        >
+          <Icon name="discord" size={18} />
         </a>
       </div>
       <span class="copyright">Made with care · {new Date().getFullYear()}</span>
     </footer>
     <script>
-      document.querySelectorAll<HTMLImageElement>('.app-icon img').forEach((img) => {
-        const fail = () => img.remove();
-        img.addEventListener('error', fail);
-        if (img.complete && img.naturalWidth === 0) fail();
+      document
+        .querySelectorAll<HTMLImageElement>('.app-icon img, .feature-icon, .maker-orb img')
+        .forEach((img) => {
+          const fail = () => img.remove();
+          img.addEventListener('error', fail);
+          if (img.complete && img.naturalWidth === 0) fail();
+        });
+
+      const header = document.querySelector<HTMLElement>('.site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 6);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+      const nav = document.querySelector<HTMLElement>('.site-nav');
+      const setMenu = (open: boolean) => {
+        header?.classList.toggle('nav-open', open);
+        document.body.classList.toggle('nav-open', open);
+        navToggle?.setAttribute('aria-expanded', String(open));
+        navToggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      navToggle?.addEventListener('click', () => setMenu(!header?.classList.contains('nav-open')));
+      document.querySelector('.nav-scrim')?.addEventListener('click', () => setMenu(false));
+      nav?.addEventListener('click', (event) => {
+        if ((event.target as Element).closest('a')) setMenu(false);
       });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') setMenu(false);
+      });
+      document.addEventListener('click', (event) => {
+        if (header && !header.contains(event.target as Node)) setMenu(false);
+      });
+
+      const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        revealTargets.forEach((el) => observer.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const root = document.documentElement;
+      const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : darkQuery.matches);
+      const syncTheme = () => {
+        const dark = isDark();
+        const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+        themeToggle?.setAttribute('aria-label', label);
+        themeToggle?.setAttribute('title', label);
+        themeToggle?.setAttribute('aria-pressed', String(dark));
+        themeColor?.setAttribute('content', dark ? '#0b0d11' : '#f2f2f7');
+      };
+      themeToggle?.addEventListener('click', () => {
+        root.dataset.theme = isDark() ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', root.dataset.theme);
+        } catch {
+          /* storage can be unavailable */
+        }
+        syncTheme();
+      });
+      darkQuery.addEventListener('change', () => {
+        if (!root.dataset.theme) syncTheme();
+      });
+      syncTheme();
     </script>
   </body>
 </html>

@@ -31,6 +31,7 @@ test('Astro config reads .env, preserves exported values, and allows a missing f
       site: 'https://exported.example',
       adapter: '@astrojs/vercel',
     });
+    assert.equal(read({ DEPLOY_TARGET: 'netlify' }).adapter, '@astrojs/netlify');
   } finally {
     rmSync(cwd, { recursive: true, force: true });
   }

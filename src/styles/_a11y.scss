@@ -1,0 +1,130 @@
+@use './mixins' as m;
+
+// Accessibility layer: one consistent focus treatment, readable links in long
+// copy, comfortable hit areas on touch screens, and support for the contrast
+// and forced-colours preferences.
+
+// 1. Keyboard focus --------------------------------------------------------
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  @include m.focus-ring();
+}
+
+// A card's link stretches over the whole surface, so ring the card instead of
+// the invisible overlay.
+.project-card:focus-within,
+.release-row:focus-visible,
+.platform-links a:focus-visible,
+.filter-chips button:focus-visible,
+.footer-social a:focus-visible {
+  @include m.focus-ring(2px, 3px);
+}
+
+.project-card h3 a:focus-visible {
+  outline: none;
+}
+
+// 2. Links inside long copy -------------------------------------------------
+.prose a:not(.button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.prose a:not(.button):hover {
+  text-decoration-thickness: 2px;
+}
+
+// 3. Skip link --------------------------------------------------------------
+.skip-link {
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(20, 24, 33, 0.18);
+}
+
+// 4. Touch screens ----------------------------------------------------------
+@include m.coarse-pointer {
+  .footer-social a {
+    width: var(--tap);
+    height: var(--tap);
+    border-radius: 14px;
+  }
+
+  .filter-chips button {
+    min-height: var(--tap);
+  }
+
+  .site-nav a {
+    min-height: var(--tap);
+  }
+
+  .text-link {
+    padding-block: 6px;
+  }
+}
+
+// 5. More contrast ----------------------------------------------------------
+@include m.high-contrast {
+  .site-header,
+  .project-card,
+  .glass-panel,
+  .maker-banner,
+  .platform-section,
+  .source-notice,
+  .archived-notice,
+  .tag,
+  .filter-chips button,
+  .button,
+  .search-field,
+  .catalog-toolbar select {
+    border-width: 2px;
+  }
+
+  .project-card,
+  .glass-panel,
+  .maker-banner,
+  .platform-section,
+  .site-header,
+  .site-nav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .tag,
+  .filter-chips button {
+    border: 1px solid currentColor;
+  }
+}
+
+// 6. Forced colours (Windows high contrast) ---------------------------------
+@include m.forced-colors {
+  .project-card,
+  .glass-panel,
+  .maker-banner,
+  .platform-section,
+  .tag,
+  .filter-chips button,
+  .button,
+  .search-field,
+  .catalog-toolbar select {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .ambient,
+  .nav-scrim {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+}

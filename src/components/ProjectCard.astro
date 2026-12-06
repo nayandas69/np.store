@@ -18,6 +18,7 @@ const repo = p.source === 'github';
   data-updated={p.updated || ''}
   data-stars={p.stars || 0}
   data-name={p.name.toLowerCase()}
+  data-reveal
 >
   <div class="card-top">
     <div class:list={['app-icon', p.source]}>

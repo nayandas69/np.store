@@ -1,0 +1,136 @@
+@use 'sass:map';
+
+// Shared helpers for the additive style layers. This file emits no CSS.
+
+$breakpoints: (
+  'sm': 480px,
+  'md': 700px,
+  'lg': 900px,
+  'xl': 1050px,
+  'xxl': 1500px,
+);
+
+/// Rules that apply from a named breakpoint upwards.
+@mixin up($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if $value {
+    @media (min-width: $value) {
+      @content;
+    }
+  }
+}
+
+/// Rules that apply below a named breakpoint.
+@mixin down($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if $value {
+    @media (max-width: $value) {
+      @content;
+    }
+  }
+}
+
+/// The site's keyboard focus treatment.
+@mixin focus-ring($width: var(--focus-width), $offset: 4px, $color: var(--focus)) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+/// Trim a block of text to a number of lines.
+@mixin clamp-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/// One-line ellipsis.
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/// A hairline separator that stays crisp on high-density displays.
+@mixin hairline($color) {
+  border: 0;
+  border-bottom: 1px solid $color;
+}
+
+/// The frosted surface used by cards and panels, with a themeable palette.
+@mixin glass-surface($top, $bottom, $border, $highlight, $shadow) {
+  background: linear-gradient(165deg, $top, $bottom);
+  border: 1px solid $border;
+  box-shadow:
+    inset 0 1px 0 $highlight,
+    $shadow;
+}
+
+/// A small, lifted hover for interactive surfaces.
+@mixin lift($y: -3px) {
+  transform: translateY($y);
+}
+
+/// Motion that is safe to remove for visitors who ask for less of it.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// Visitors on a touch screen: grow hit areas, drop hover-only movement.
+@mixin coarse-pointer {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin fine-pointer {
+  @media (pointer: fine) {
+    @content;
+  }
+}
+
+/// Higher-contrast preference: strengthen borders, drop translucency.
+@mixin high-contrast {
+  @media (prefers-contrast: more) {
+    @content;
+  }
+}
+
+/// Windows high-contrast / forced colours.
+@mixin forced-colors {
+  @media (forced-colors: active) {
+    @content;
+  }
+}
+
+@mixin print {
+  @media print {
+    @content;
+  }
+}
+
+/// The dark theme, applied when the visitor's system prefers it or when the
+/// page opts in with <html data-theme="dark">. Content is included twice, once
+/// per context, and always nested under a `:root` selector so the light rules
+/// in global.scss keep winning when neither context matches.
+@mixin dark-context {
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+      @content;
+    }
+  }
+
+  :root[data-theme='dark'] {
+    @content;
+  }
+}

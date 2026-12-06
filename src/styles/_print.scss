@@ -1,0 +1,77 @@
+@use './mixins' as m;
+
+// Print: strip the chrome, keep the content readable on paper.
+
+@include m.print {
+  :root {
+    background: #fff;
+    color: #000;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  .ambient,
+  .nav-scrim,
+  .skip-link,
+  .site-header,
+  .site-footer,
+  .hero-feature,
+  .hero-actions,
+  .platform-section,
+  .maker-banner,
+  .source-notice,
+  .catalog-toolbar,
+  .filter-chips,
+  .result-label,
+  .detail-actions,
+  .back-link,
+  .footer-social,
+  .project-card .view-link {
+    display: none !important;
+  }
+
+  .container {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .project-grid,
+  .project-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .project-card,
+  .glass-panel,
+  .maker-card {
+    border: 1px solid #ccc;
+    background: none;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .release-row {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 9px;
+    word-break: break-all;
+  }
+
+  .js-reveal [data-reveal] {
+    opacity: 1 !important;
+    animation: none !important;
+    translate: none !important;
+  }
+}

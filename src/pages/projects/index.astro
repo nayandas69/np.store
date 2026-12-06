@@ -6,8 +6,11 @@ import { allProjects } from '../../lib/catalog';
 const { items, sources } = await allProjects();
 ---
 
-<Layout title="The collection">
-  <section class="page-heading">
+<Layout
+  title="The collection"
+  description="Browse every extension and package we publish — VS Code, Edge, npm, Rust crates, and Python projects in one searchable collection."
+>
+  <section class="page-heading" data-reveal>
     <span class="eyebrow">LITTLE TOOLS. BIG POSSIBILITIES.</span>
     <h1>The collection.</h1>
     <p>Extensions for your workflow. Packages for your next idea.</p>

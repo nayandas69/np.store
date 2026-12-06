@@ -3,6 +3,7 @@ dist/
 .astro/
 .vercel/
 .wrangler/
+.netlify/
 .env
 .env.*
 !.env.example

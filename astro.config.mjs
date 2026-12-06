@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
 import vercel from '@astrojs/vercel';
 import cloudflare from '@astrojs/cloudflare';
+import netlify from '@astrojs/netlify';
 // Astro evaluates this configuration before loading the project's .env file.
 try {
   loadEnvFile();
@@ -19,6 +20,9 @@ export default defineConfig({
       ? cloudflare({ imageService: 'passthrough' })
       : target === 'vercel'
         ? vercel()
-        : node({ mode: 'standalone' }),
+        : target === 'netlify'
+          ? netlify()
+          : node({ mode: 'standalone' }),
+  prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   vite: { build: { sourcemap: false } },
 });

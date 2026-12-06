@@ -1,0 +1,87 @@
+// Design tokens for the additive layers (theme, motion, a11y, forms, print).
+// Every scale is emitted once as a custom property so the rules below can read
+// it, and so a future theme can retune a value in one place.
+
+$space: (
+  '0': 0,
+  '1': 4px,
+  '2': 8px,
+  '3': 12px,
+  '4': 16px,
+  '5': 20px,
+  '6': 24px,
+  '7': 32px,
+  '8': 40px,
+  '9': 48px,
+  '10': 64px,
+  '11': 80px,
+);
+
+$radius: (
+  'xs': 8px,
+  'sm': 12px,
+  'md': 14px,
+  'lg': 20px,
+  'xl': 26px,
+  '2xl': 34px,
+  'pill': 999px,
+);
+
+$duration: (
+  'fast': 140ms,
+  'base': 240ms,
+  'slow': 420ms,
+  'drift': 26s,
+);
+
+$ease: (
+  'out': cubic-bezier(0.32, 0.72, 0, 1),
+  'in-out': cubic-bezier(0.65, 0, 0.35, 1),
+  'spring': cubic-bezier(0.22, 0.61, 0.36, 1),
+);
+
+$layer: (
+  'ambient': -1,
+  'scrim': 25,
+  'header': 30,
+  'skip': 40,
+);
+
+$measure: (
+  'tight': 52ch,
+  'prose': 68ch,
+  'wide': 78ch,
+);
+
+// Minimum comfortable touch target.
+$tap: 44px;
+
+:root {
+  @each $name, $value in $space {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radius {
+    --radius-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $duration {
+    --dur-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $ease {
+    --ease-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $layer {
+    --layer-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $measure {
+    --measure-#{$name}: #{$value};
+  }
+
+  --tap: #{$tap};
+  --focus: rgba(0, 122, 255, 0.55);
+  --focus-width: 3px;
+}

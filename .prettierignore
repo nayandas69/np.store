@@ -3,6 +3,7 @@ dist/
 .astro/
 .vercel/
 .wrangler/
+.netlify/
 package-lock.json
 bun.lock
 README.md

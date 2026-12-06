@@ -7,7 +7,7 @@ const healthy = sources.filter((s) => s.state === 'ok' || s.state === 'empty').l
 ---
 
 <Layout title="Source status" noindex>
-  <section class="page-heading">
+  <section class="page-heading" data-reveal>
     <span class="eyebrow">CONNECTED TO THE SOURCE</span>
     <h1>A little transparency.</h1>
     <p>
@@ -17,7 +17,7 @@ const healthy = sources.filter((s) => s.state === 'ok' || s.state === 'empty').l
   </section>
   <section class="status-grid">
     {sources.map((s) => (
-      <article class="glass-panel source-card">
+      <article class="glass-panel source-card" data-reveal>
         <div class="source-title">
           <h2>{labels[s.provider]}</h2>
           <span class:list={['tag', s.state]}>

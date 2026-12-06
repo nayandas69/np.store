@@ -1,0 +1,158 @@
+@use './mixins' as m;
+
+// Micro-interactions. Nothing here moves layout: only transforms, colour and
+// shadow, and only for visitors who have not asked for reduced motion.
+
+@include m.motion-safe {
+  // Icons react to the surface they sit on --------------------------------
+  .app-icon,
+  .mini-icon,
+  .maker-orb,
+  .brand-mark {
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .project-card:hover .app-icon,
+  .release-row:hover .app-icon {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  .project-card:hover .view-link svg,
+  .text-link:hover svg,
+  .button:hover svg {
+    transform: translateX(2px);
+  }
+
+  .view-link svg,
+  .text-link svg,
+  .button svg,
+  .footer-social a svg,
+  .nav-toggle svg {
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(-6deg) scale(1.05);
+  }
+
+  .maker-banner:hover .maker-orb {
+    transform: rotate(-4deg) scale(1.04);
+  }
+
+  .platform-links a:hover .mini-icon {
+    transform: scale(1.08);
+  }
+
+  .footer-social a:hover svg {
+    transform: translateY(-1px);
+  }
+
+  // Surfaces ---------------------------------------------------------------
+  .glass-panel,
+  .maker-banner,
+  .platform-section {
+    transition:
+      box-shadow var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .release-row .release-version,
+  .release-row .release-flag {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .filter-chips button {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out);
+  }
+
+  // Ambient drift: the soft gradient behind the page breathes very slowly.
+  .ambient {
+    animation: ambient-drift var(--dur-drift) var(--ease-in-out) infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes ambient-drift {
+    from {
+      transform: scale(1) translateY(0);
+    }
+
+    to {
+      transform: scale(1.06) translateY(-1.5%);
+    }
+  }
+
+  // Reveal stagger ---------------------------------------------------------
+  // The base rule staggers a three-column grid; these cover the four-column
+  // grid, the status grid and the release feed.
+  .js-reveal .project-grid.four > [data-reveal]:nth-child(4n + 2) {
+    animation-delay: 0.05s;
+  }
+
+  .js-reveal .project-grid.four > [data-reveal]:nth-child(4n + 3) {
+    animation-delay: 0.1s;
+  }
+
+  .js-reveal .project-grid.four > [data-reveal]:nth-child(4n) {
+    animation-delay: 0.15s;
+  }
+
+  .js-reveal .status-grid > [data-reveal]:nth-child(2n) {
+    animation-delay: 0.06s;
+  }
+
+  .js-reveal .two-column > [data-reveal]:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .js-reveal .release-feed > [data-reveal]:nth-child(3n + 2) {
+    animation-delay: 0.04s;
+  }
+
+  .js-reveal .release-feed > [data-reveal]:nth-child(3n) {
+    animation-delay: 0.08s;
+  }
+
+  .js-reveal .page-heading.is-visible {
+    animation-duration: 0.8s;
+  }
+}
+
+// Reduced motion: keep the affordances, remove the movement.
+@include m.reduced-motion {
+  .ambient {
+    animation: none;
+    will-change: auto;
+  }
+
+  .app-icon,
+  .mini-icon,
+  .maker-orb,
+  .brand-mark,
+  .view-link svg,
+  .text-link svg,
+  .button svg {
+    transition: none;
+  }
+}
+
+// Touch screens: never keep a hover state stuck after a tap.
+@include m.coarse-pointer {
+  .project-card:hover {
+    transform: none;
+  }
+
+  .project-card:hover .app-icon,
+  .release-row:hover .app-icon,
+  .brand:hover .brand-mark,
+  .maker-banner:hover .maker-orb,
+  .platform-links a:hover .mini-icon {
+    transform: none;
+  }
+}

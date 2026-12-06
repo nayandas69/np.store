@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { allProjects } from '../lib/catalog';
+import { allReleases, versionLabel } from '../lib/releases';
+import { labels, platformIcons, relativeDate, safeUrl } from '../lib/types';
+import { getSecret } from 'astro:env/server';
+const { items } = await allProjects();
+const releases = await allReleases(items, getSecret('GITHUB_TOKEN'));
+const projectCount = new Set(releases.map((r) => `${r.source}:${r.owner}:${r.slug}`)).size;
+const sourceCount = new Set(releases.map((r) => r.source)).size;
+---
+
+<Layout
+  title="Latest releases"
+  description="Every release and tag across the collection — extensions, packages, crates, and repositories, newest first."
+>
+  <section class="page-heading" data-reveal>
+    <span class="eyebrow">FRESH FROM THE SOURCE</span>
+    <h1>Latest releases.</h1>
+    <p>
+      Every version we publish, gathered in one feed. Names, tags, and dates come straight from the
+      source platforms — newest first.
+    </p>
+    {releases.length > 0 && (
+      <div class="release-summary">
+        <span>
+          <strong>{releases.length}</strong> releases
+        </span>
+        <span>
+          <strong>{projectCount}</strong> projects
+        </span>
+        <span>
+          <strong>{sourceCount}</strong> sources
+        </span>
+      </div>
+    )}
+  </section>
+  <div class="release-feed">
+    {releases.map((r) => (
+      <a
+        class="release-row"
+        href={r.url}
+        data-reveal
+        target={r.source === 'github' ? '_blank' : undefined}
+        rel={r.source === 'github' ? 'noopener noreferrer' : undefined}
+      >
+        <span class:list={['app-icon', 'small', r.source]}>
+          <Icon name={platformIcons[r.source]} size={20} />
+          {safeUrl(r.icon) && (
+            <img
+              src={r.icon}
+              alt=""
+              loading="lazy"
+              width="42"
+              height="42"
+              referrerpolicy="no-referrer"
+            />
+          )}
+        </span>
+        <span class="release-main">
+          <span class="release-name">{r.name}</span>
+          <span class="release-meta">
+            {labels[r.source]} · {r.owner}
+          </span>
+        </span>
+        <span class="release-version">
+          {versionLabel(r.version)}
+          {r.prerelease && <em class="release-flag">pre</em>}
+          {r.latest && <em class="release-flag latest">latest</em>}
+        </span>
+        <span class="release-time">{relativeDate(r.updated)}</span>
+      </a>
+    ))}
+  </div>
+  {releases.length === 0 && (
+    <div class="empty-state">
+      <h2>No releases yet.</h2>
+      <p>Versioned projects will show up here as the sources update.</p>
+      <a href="/projects" class="button secondary">
+        Explore the collection
+      </a>
+    </div>
+  )}
+</Layout>

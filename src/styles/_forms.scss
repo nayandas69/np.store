@@ -1,0 +1,77 @@
+@use './mixins' as m;
+
+// Form controls and buttons: hover, focus, active and disabled states that the
+// base stylesheet leaves to the browser default.
+
+.catalog-toolbar select,
+.search-field,
+.button,
+.filter-chips button {
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.catalog-toolbar select {
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(118, 118, 128, 0.16);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.search-field {
+  &:hover {
+    background: rgba(118, 118, 128, 0.16);
+  }
+
+  &:focus-within {
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.14);
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+}
+
+.button {
+  &.secondary:hover {
+    background: #fff;
+    border-color: rgba(0, 122, 255, 0.35);
+  }
+
+  &.primary:hover {
+    background: #0a6cf0;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.filter-chips button {
+  &:hover {
+    background: #fff;
+    color: #1c1c1e;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Inputs should never inherit a translucent text colour.
+.search-field input::placeholder {
+  opacity: 1;
+}

@@ -1,0 +1,472 @@
+@use './mixins' as m;
+
+// Dark theme for np.store.
+//
+// The light design in global.scss is untouched. Everything here lives inside
+// the dark context, so it only applies when the visitor's system prefers a dark
+// colour scheme or the page opts in with <html data-theme="dark">. Every
+// selector is nested under :root, which keeps it more specific than the base
+// rule it replaces.
+
+@include m.dark-context {
+  color-scheme: dark;
+
+  // Palette ----------------------------------------------------------------
+  --ink: #ecedf2;
+  --muted: #9ba0ab;
+  --blue: #64a8ff;
+  --border: rgba(255, 255, 255, 0.1);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --surface: #121419;
+  --surface-raised: #181b22;
+  --surface-sunken: #0b0d11;
+  --glass-top: rgba(33, 37, 46, 0.82);
+  --glass-bottom: rgba(22, 25, 32, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.07);
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.34);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 42px rgba(0, 0, 0, 0.46);
+  --focus: rgba(100, 168, 255, 0.72);
+
+  background: var(--surface-sunken);
+  color: var(--ink);
+
+  ::selection {
+    background: rgba(100, 168, 255, 0.3);
+  }
+
+  ::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  // Page backdrop ----------------------------------------------------------
+  .ambient {
+    background:
+      radial-gradient(52rem 34rem at 8% -8%, rgba(44, 72, 128, 0.55), transparent 62%),
+      radial-gradient(44rem 30rem at 94% -4%, rgba(72, 48, 108, 0.5), transparent 58%),
+      radial-gradient(46rem 32rem at 50% 108%, rgba(30, 58, 92, 0.42), transparent 62%),
+      linear-gradient(180deg, #0b0d11 0%, #0d1015 55%, #0e0d14 100%);
+  }
+
+  // Typography -------------------------------------------------------------
+  p {
+    color: var(--muted);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--ink);
+  }
+
+  .eyebrow,
+  .brand-muted,
+  .hero h1 span,
+  .hero-platforms,
+  .section-heading p,
+  .page-heading p,
+  .detail-hero > p,
+  .collection-stats strong,
+  .collection-stats span,
+  .collection-stats > a,
+  .card-owner,
+  .platform,
+  .card-meta,
+  .release-meta,
+  .release-time,
+  .release-summary,
+  .result-label,
+  .source-username,
+  .back-link,
+  .footer-links,
+  .copyright,
+  .site-footer p,
+  .archived-notice,
+  .source-notice p,
+  .error-code,
+  .empty-state,
+  .search-field,
+  .text-link {
+    color: var(--muted);
+  }
+
+  .text-link:hover,
+  .back-link:hover {
+    color: var(--blue);
+  }
+
+  .prose a:not(.button) {
+    color: var(--muted);
+  }
+
+  .prose a:not(.button):hover {
+    color: var(--blue);
+  }
+
+  // Header -----------------------------------------------------------------
+  .site-header {
+    border-bottom-color: var(--hairline);
+    background: rgba(11, 13, 17, 0.66);
+
+    &.scrolled {
+      background: rgba(15, 17, 22, 0.9);
+      box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.5),
+        0 12px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .site-nav {
+      border-color: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+
+      a {
+        &:hover {
+          color: var(--ink);
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        &[aria-current] {
+          color: var(--ink);
+          background: rgba(255, 255, 255, 0.12);
+          box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+      }
+    }
+  }
+
+  .brand-mark {
+    background: linear-gradient(135deg, #5570d8, #8a5fd8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .nav-toggle {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+
+    &:hover {
+      color: var(--blue);
+      background: rgba(100, 168, 255, 0.14);
+    }
+  }
+
+  .nav-scrim {
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  .skip-link {
+    background: var(--surface-raised);
+    color: var(--ink);
+    box-shadow: var(--shadow-rest);
+  }
+
+  // Buttons ----------------------------------------------------------------
+  .button {
+    &.primary {
+      color: #fff;
+      background: #0a6cf0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+
+      &:hover {
+        background: #1a7bfb;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      }
+    }
+
+    &.secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border);
+      color: var(--ink);
+    }
+  }
+
+  // Hero -------------------------------------------------------------------
+  .hero-feature {
+    background: linear-gradient(128deg, #2b3b78 0, #3d2f68 55%, #4a3160 100%);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+
+    .feature-kicker {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .feature-copy p {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .feature-button {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+  }
+
+  .feature-art {
+    .glass-square {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.03));
+      box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    }
+
+    .orbit-dot {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.03));
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  .collection-stats {
+    border-bottom-color: var(--border);
+  }
+
+  // Surfaces ---------------------------------------------------------------
+  .project-card,
+  .glass-panel,
+  .maker-banner {
+    @include m.glass-surface(
+      var(--glass-top),
+      var(--glass-bottom),
+      var(--glass-border),
+      var(--glass-highlight),
+      var(--shadow-rest)
+    );
+  }
+
+  .project-card {
+    &:hover {
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        var(--shadow-lift);
+    }
+
+    .description {
+      color: var(--muted);
+    }
+
+    .card-bottom {
+      border-top-color: var(--hairline);
+    }
+
+    .view-link {
+      background: rgba(100, 168, 255, 0.16);
+      color: var(--blue);
+    }
+  }
+
+  .platform-section {
+    background: linear-gradient(125deg, rgba(34, 39, 52, 0.85), rgba(40, 33, 50, 0.75));
+    border-color: var(--glass-border);
+
+    .platform-links a {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--ink);
+      }
+    }
+  }
+
+  .app-icon {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+  }
+
+  .mini-icon {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--muted);
+
+    &.vscode {
+      background: rgba(113, 98, 209, 0.22);
+      color: #b3a6f5;
+    }
+
+    &.edge {
+      background: rgba(79, 155, 196, 0.22);
+      color: #8fd0ea;
+    }
+
+    &.npm {
+      background: rgba(209, 114, 103, 0.22);
+      color: #f0a99f;
+    }
+
+    &.rust {
+      background: rgba(169, 124, 95, 0.22);
+      color: #dcae8d;
+    }
+
+    &.python {
+      background: rgba(123, 147, 184, 0.22);
+      color: #b9cbe6;
+    }
+  }
+
+  .maker-orb {
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.18);
+  }
+
+  .site-footer {
+    border-top-color: var(--border);
+  }
+
+  .footer-social a {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+
+    &:hover {
+      color: var(--blue);
+      background: rgba(100, 168, 255, 0.16);
+    }
+  }
+
+  // Notices, tags and feed --------------------------------------------------
+  .source-notice {
+    background: rgba(216, 156, 83, 0.12);
+    border-color: rgba(216, 156, 83, 0.22);
+  }
+
+  .tag {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+
+    &.archived,
+    &.error,
+    &.stale,
+    &.degraded {
+      background: rgba(216, 156, 83, 0.18);
+      color: #e2b482;
+    }
+
+    &.ok {
+      background: rgba(97, 179, 155, 0.18);
+      color: #92d2bd;
+    }
+  }
+
+  .archived-notice {
+    background: rgba(216, 156, 83, 0.14);
+  }
+
+  .release-summary strong {
+    color: var(--ink);
+  }
+
+  .release-feed {
+    border-top-color: var(--border);
+  }
+
+  .release-row {
+    border-bottom-color: var(--border);
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .release-version {
+      color: var(--blue);
+      background: rgba(100, 168, 255, 0.16);
+    }
+
+    .release-flag {
+      background: rgba(120, 150, 220, 0.24);
+      color: #bccbea;
+
+      &.latest {
+        background: rgba(70, 150, 115, 0.24);
+        color: #9fdabf;
+      }
+    }
+  }
+
+  // Detail page ------------------------------------------------------------
+  dl div {
+    border-bottom-color: var(--hairline);
+  }
+
+  dl dt {
+    color: var(--muted);
+  }
+
+  dl dd {
+    color: var(--ink);
+  }
+
+  .error-state .error-code {
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  // Controls ---------------------------------------------------------------
+  .catalog-toolbar select {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--ink);
+
+    &:focus {
+      background: var(--surface-raised);
+    }
+  }
+
+  .search-field {
+    background: rgba(255, 255, 255, 0.07);
+
+    &:focus-within {
+      background: var(--surface-raised);
+      border-color: rgba(100, 168, 255, 0.55);
+    }
+
+    input {
+      color: var(--ink);
+    }
+  }
+
+  .filter-chips button {
+    border-color: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+
+    &:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &[aria-pressed='true'] {
+      color: #fff;
+      background: #0a6cf0;
+      border-color: #0a6cf0;
+    }
+  }
+
+  .empty-state h2 {
+    color: var(--ink);
+  }
+
+  // Scrollbars -------------------------------------------------------------
+  @supports (scrollbar-color: auto) {
+    html {
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: rgba(255, 255, 255, 0.22);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.34);
+    }
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

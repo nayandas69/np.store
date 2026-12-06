@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import SourceNotice from '../components/SourceNotice.astro';
 import { allProjects } from '../lib/catalog';
-import { labels, projectPath } from '../lib/types';
+import { labels, platformIcons, projectPath, safeUrl } from '../lib/types';
 const { items, sources } = await allProjects();
 const packages = items.filter((p) => p.source !== 'github'),
   repos = items.filter((p) => p.source === 'github' && !p.archived);
@@ -14,7 +14,7 @@ const featured =
 
 <Layout>
   <section class="hero">
-    <div class="hero-copy">
+    <div class="hero-copy" data-reveal>
       <div class="eyebrow">
         <span class="status-dot"></span> A LITTLE PLACE FOR BIG IDEAS
       </div>
@@ -42,19 +42,36 @@ const featured =
         <span>
           <Icon name="globe" size={15} /> Edge
         </span>
-        <span>npm</span>
-        <span>Rust</span>
-        <span>Python</span>
+        <span>
+          <Icon name="npm" size={15} /> npm
+        </span>
+        <span>
+          <Icon name="rust" size={15} /> Rust
+        </span>
+        <span>
+          <Icon name="python" size={15} /> Python
+        </span>
       </div>
     </div>
-    <a class="hero-feature" href={featured ? projectPath(featured) : '/projects'}>
+    <a class="hero-feature" href={featured ? projectPath(featured) : '/projects'} data-reveal>
       <div class="feature-kicker">
         IN THE SPOTLIGHT <span>{featured ? labels[featured.source] : 'THE COLLECTION'}</span>
       </div>
       <div class="feature-art" aria-hidden="true">
         <div class="glass-square square-back"></div>
         <div class="glass-square square-front">
-          <Icon name="store" size={72} />
+          {featured && safeUrl(featured.icon) ? (
+            <img
+              class="feature-icon"
+              src={featured.icon}
+              alt=""
+              width="76"
+              height="76"
+              referrerpolicy="no-referrer"
+            />
+          ) : (
+            <Icon name={featured ? platformIcons[featured.source] : 'store'} size={64} />
+          )}
         </div>
         <div class="orbit-dot"></div>
       </div>
@@ -67,7 +84,7 @@ const featured =
       </div>
     </a>
   </section>
-  <div class="collection-stats">
+  <div class="collection-stats" data-reveal>
     <div>
       <strong>{packages.length}</strong>
       <span>extensions & packages</span>
@@ -85,7 +102,7 @@ const featured =
     </a>
   </div>
   <section class="home-section">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <div>
         <span class="eyebrow">A LITTLE SOMETHING FOR EVERYONE</span>
         <h2>Find your next favorite.</h2>
@@ -111,7 +128,7 @@ const featured =
       </div>
     )}
   </section>
-  <section class="platform-section">
+  <section class="platform-section" data-reveal>
     <div>
       <span class="eyebrow">WHEREVER YOU WORK</span>
       <h2>A home for every kind of idea.</h2>
@@ -121,7 +138,7 @@ const featured =
       {(['vscode', 'edge', 'npm', 'rust', 'python'] as const).map((s) => (
         <a href={`/projects?source=${s}`}>
           <span class:list={['mini-icon', s]}>
-            <Icon name={s === 'vscode' ? 'code' : 'box'} size={19} />
+            <Icon name={platformIcons[s]} size={19} />
           </span>
           {labels[s]}
           <Icon name="arrow" size={15} />
@@ -130,7 +147,7 @@ const featured =
     </div>
   </section>
   <section class="home-section">
-    <div class="section-heading">
+    <div class="section-heading" data-reveal>
       <div>
         <span class="eyebrow">OPEN SOURCE, OPEN POSSIBILITIES</span>
         <h2>Behind the projects.</h2>
@@ -140,13 +157,13 @@ const featured =
         All repositories <Icon name="arrow" size={16} />
       </a>
     </div>
-    <div class="project-grid">
-      {repos.slice(0, 3).map((p) => (
+    <div class="project-grid four">
+      {repos.slice(0, 4).map((p) => (
         <ProjectCard project={p} />
       ))}
     </div>
   </section>
-  <section class="maker-banner">
+  <section class="maker-banner" data-reveal>
     <div class="maker-orb">N</div>
     <div>
       <span class="eyebrow">BUILT WITH CARE</span>
